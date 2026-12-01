@@ -1,0 +1,146 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Proof of Erdős Problem #542 (1 + o(1) Variant and Effective Rate): Reciprocal Sums of Sets With Large Pairwise Least Common Multiples"
+  description: >-
+    Self-contained elementary two-layer Lean 4 proof (20,594 lines across 9
+    modules, with companion 38-page LaTeX manuscript in paper/erdos_542.tex) of
+    Erdős's 1973 conjecture Erdos542.erdos_542.variants.one_add_little_o and an
+    effective (log log n)^(-13/10) rate: every A subseteq {1, ..., n} with
+    lcm(a, b) > n for distinct a, b in A satisfies sum_{a in A} 1/a <= 1 + o(1),
+    with explicit bound 1 + (3/2)/(log log n)^(13/10) for all n >= 16 and
+    1 + (1/100)/(log log n)^(13/10) for all n >= ceil(exp(1015000000)). Layer 1
+    (Solution.lean / Erdos542.Closure, verified by Comparator) proves both
+    theorems from the zero-import table-free exact Nat/Int boolean computation
+    Cert.allCertsValid = true using strictly [propext, Classical.choice, Quot.sound]
+    and zero native_decide; Layer 2 (Erdos542.lean) discharges Cert.allCertsValid = true
+    via one isolated native_decide (independently verified in scripts/verify_cert_exact.cpp).
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11B75", "11N36", "11A05"]
+
+sources:
+  - title: "Reciprocal Sums of Sets With Large Pairwise Least Common Multiples"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/erdos_542.tex"
+    relationship: "other"
+    note: "Original proof first presented here together with its standalone 38-page LaTeX exposition (paper/erdos_542.tex, paper/erdos_542.pdf)."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "Erdős Problem #542"
+    contributors:
+      - name: "Thomas F. Bloom"
+        role: "editor"
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    id: "https://www.erdosproblems.com/542"
+    type: "web post"
+    location: "https://www.erdosproblems.com/542"
+    relationship: "background"
+    note: "Problem catalogue entry recording Schinzel–Szekeres (1959), Erdős's 1973 1 + o(1) conjecture, and Erdős's 1998 two-exceptions conjecture."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Problems and results on combinatorial number theory"
+    authors:
+      - "Paul Erdős"
+    type: "article"
+    location: "A Survey of Combinatorial Theory, North-Holland, Amsterdam, 1973, pp. 117-138 (p. 135)"
+    relationship: "background"
+    note: "Source of Erdős's open speculation sum_{a in A} 1/a <= 1 + o(1)."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "An explicit upper bound for reciprocal sums of sets with large pairwise least common multiples"
+    authors:
+      - "Haoyu Chen"
+    id: "https://doi.org/10.5281/zenodo.23328540"
+    type: "paper"
+    location: "Zenodo preprint (version 2), 13 October 2026, doi:10.5281/zenodo.23328540"
+    relationship: "background"
+    note: "Prior best explicit upper bound rho(n) <= 1.00189053 + 4162.91/n (mod 420), leaving 1 + o(1) open."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/b95b16ced8e2afdb809f0f4ce26f54d78ed680e5/FormalConjectures/ErdosProblems/542.lean"
+    relationship: "independent"
+    note: "Canonical Formal Conjectures statement of Erdos542.IsLcmFree (lines 44-45) and Erdos542.erdos_542.variants.one_add_little_o (lines 128-131), matched byte-for-byte."
+
+status:
+  scope: >-
+    Complete two-layer formalization of Erdos542.erdos_542.variants.one_add_little_o
+    and effective rate Erdos542.erdos_542_effective without PNT, complex zeta(s),
+    Rosser–Schoenfeld bounds, or stored tables. Because Palomar's Comparator
+    forbids native_decide, Comparator verifies the pure Layer-1 theorems
+    erdos_542_one_add_little_o_of_cert and erdos_542_effective_of_cert (19,664 lines,
+    zero native_decide, strictly [propext, Classical.choice, Quot.sound]) taking
+    hcert : Cert.allCertsValid = true as an explicit hypothesis, where Cert.allCertsValid
+    is a pure, total, structurally-recursive exact Nat/Int boolean function;
+    Erdos542.lean separately discharges Cert.allCertsValid = true by a single
+    native_decide call (and scripts/verify_cert_exact.cpp verifies it in exact
+    128/256-bit C++ in ~1.4 seconds). Erdős's stronger 1998 conjecture
+    erdos_542.variants.only_two remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: "Gemini multi-agent system generating the two-layer elementary proof, table-free exact integer certificate checker, 9-module Lean 4 formalization, independent C++ certificate check, statement/axiom audit, and companion LaTeX paper."
+      cost:
+        wall_time: "approximately 10 hours end-to-end"
+        spend_usd: "not tracked"
+        hardware: "cloud compute"
+      prompting_notes: "Problem sourced from FormalConjectures/ErdosProblems/542.lean (erdos_542.variants.one_add_little_o) and erdosproblems.com/542; all external analytic citations eliminated and verified in Lean 4."
+  spend_usd: "not tracked"
+  notes: "Human author directed problem selection, prior-art verification, and submission review; Gemini agents discovered the mod-210 two-step tail drive and elementary sieve closure, formalized all 9 Lean 4 modules, and prepared paper/erdos_542.tex."
+
+fidelity:
+  divergences: >-
+    The Comparator-checked Solution theorems (erdos_542_one_add_little_o_of_cert
+    and erdos_542_effective_of_cert) retain the explicit decidable finite
+    hypothesis hcert : Cert.allCertsValid = true so they rely solely on
+    [propext, Classical.choice, Quot.sound]; the unconditional theorem
+    Erdos542.erdos_542.variants.one_add_little_o in Erdos542.lean matches
+    FormalConjectures/ErdosProblems/542.lean verbatim and adds one isolated
+    native_decide evaluation of Cert.allCertsValid.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: "Verified via Lean 4 kernel and lake comparator (zero sorry, zero maxHeartbeats overrides, zero native_decide in Layer 1), line-by-line audit of all 66 structurally-recursive exact Nat/Int functions in Erdos542/Cert.lean with independent ASan/UBSan C++ re-execution (scripts/verify_cert_exact.cpp), byte-for-byte check against FormalConjectures/ErdosProblems/542.lean, and programmatic alignment audit against paper/erdos_542.tex."
+
+alignment:
+  namespace: "Erdos542"
+  statements:
+    - source: "Theorem 1.1 (paper/erdos_542.tex); Erdős (1973, p. 135), conditional on Cert.allCertsValid = true"
+      lean: "Erdos542.erdos_542_one_add_little_o_of_cert"
+      module: "Erdos542.Closure"
+      status: "proved"
+      note: "Comparator-verified with strictly [propext, Classical.choice, Quot.sound]; discharged unconditionally in Erdos542.erdos_542.variants.one_add_little_o."
+    - source: "Theorem 1.2 (paper/erdos_542.tex); effective (log log n)^(-13/10) bound, conditional on Cert.allCertsValid = true"
+      lean: "Erdos542.erdos_542_effective_of_cert"
+      module: "Erdos542.Closure"
+      status: "proved"
+      note: "Comparator-verified with strictly [propext, Classical.choice, Quot.sound]; discharged unconditionally in Erdos542.erdos_542_effective."
+    - source: "FormalConjectures/ErdosProblems/542.lean:128-131 (unconditional)"
+      lean: "Erdos542.erdos_542.variants.one_add_little_o"
+      module: "Erdos542"
+      status: "proved"
+      note: "Byte-identical unconditional theorem using one isolated native_decide on Cert.allCertsValid."
+
+acknowledgements: "Built with Lean 4 and Mathlib by the mathlib community. Problem statement sourced from Thomas Bloom's Erdős Problems website and Google DeepMind's Formal Conjectures repository."
