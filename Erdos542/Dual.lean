@@ -1168,7 +1168,7 @@ lemma mertensD_pos (x : ℝ) : 0 < mertensD x :=
     rw [sub_pos, div_lt_one (by linarith)]; linarith
 
 lemma mertensD_le_one (x : ℝ) : mertensD x ≤ 1 :=
-  prod_le_one (fun p hp ↦ by
+  prod_le_one₀ (fun p hp ↦ by
     have h2 : (2 : ℝ) ≤ (p : ℝ) := by exact_mod_cast (mem_filter.mp hp).2.two_le
     have : 1 / (p : ℝ) ≤ 1 := div_le_one_of_le₀ (by linarith) (by positivity)
     linarith)
@@ -1185,7 +1185,7 @@ lemma mertensD_anti {x y : ℝ} (hxy : x ≤ y) : mertensD y ≤ mertensD x := b
     exact ⟨by linarith, by linarith [show (0 : ℝ) ≤ 1 / (p : ℝ) by positivity]⟩
   rw [← prod_sdiff hsub]
   exact mul_le_of_le_one_left (prod_nonneg fun p hp ↦ (hfac p (hsub hp)).1)
-    (prod_le_one (fun p hp ↦ (hfac p (sdiff_subset hp)).1)
+    (prod_le_one₀ (fun p hp ↦ (hfac p (sdiff_subset hp)).1)
       (fun p hp ↦ (hfac p (sdiff_subset hp)).2))
 
 lemma mertensD_eq_one_of_le_two {x : ℝ} (hx : x ≤ 2) : mertensD x = 1 := by

@@ -1058,7 +1058,7 @@ private lemma sieve_contraction {w α s₀ : ℝ} (_hw : 3 < w) (hα : 0 < α)
         exact ⟨sub_nonneg.mpr (div_le_one_of_le₀ (by linarith) (by positivity)), by linarith⟩
       rw [← prod_sdiff hsub]
       exact mul_le_of_le_one_left (prod_nonneg fun q hq ↦ (hfac q (hsub hq)).1)
-        (prod_le_one (fun q hq ↦ (hfac q (sdiff_subset hq)).1)
+        (prod_le_one₀ (fun q hq ↦ (hfac q (sdiff_subset hq)).1)
           (fun q hq ↦ (hfac q (sdiff_subset hq)).2))
     have hdiff : tHi p - tLo p = V (p : ℝ) / (p : ℝ) := by
       dsimp only [tHi, tLo, V]
@@ -2219,7 +2219,7 @@ private lemma sieve_case1_w_le_five {z : ℕ} {D : ℝ} (hz3 : 2 < z) (hD : (z :
                 ⟨mem_range.mpr (Nat.lt_ceil.mpr (by norm_num; linarith)), by decide⟩)
             unfold mertensD; rw [← prod_sdiff hsub]
             rw [show ∏ p ∈ ({2} : Finset ℕ), (1 - (1 : ℝ) / p) = 1 / 2 by norm_num]
-            exact mul_le_of_le_one_left (by norm_num) (prod_le_one
+            exact mul_le_of_le_one_left (by norm_num) (prod_le_one₀
               (fun q hq ↦ by
                 have hq2 : (2 : ℝ) ≤ q := by
                   exact_mod_cast (mem_filter.mp (sdiff_subset hq)).2.two_le
@@ -2242,7 +2242,7 @@ private lemma sieve_case1_w_le_five {z : ℕ} {D : ℝ} (hz3 : 2 < z) (hD : (z :
                   ⟨mem_range.mpr (Nat.lt_ceil.mpr (by norm_num; linarith)), by decide⟩
             unfold mertensD; rw [← prod_sdiff hsub]
             rw [show ∏ p ∈ ({2, 3} : Finset ℕ), (1 - (1 : ℝ) / p) = 1 / 3 by norm_num]
-            exact mul_le_of_le_one_left (by norm_num) (prod_le_one
+            exact mul_le_of_le_one_left (by norm_num) (prod_le_one₀
               (fun q hq ↦ by
                 have hq2 : (2 : ℝ) ≤ q := by
                   exact_mod_cast (mem_filter.mp (sdiff_subset hq)).2.two_le
@@ -2321,7 +2321,7 @@ private lemma sieve_case1_w_le_five {z : ℕ} {D : ℝ} (hz3 : 2 < z) (hD : (z :
             ⟨mem_range.mpr (Nat.lt_ceil.mpr (by norm_num; linarith)), by decide⟩)
         unfold mertensD; rw [← prod_sdiff hsub]
         rw [show ∏ p ∈ ({2} : Finset ℕ), (1 - (1 : ℝ) / p) = 1 / 2 by norm_num]
-        exact mul_le_of_le_one_left (by norm_num) (prod_le_one
+        exact mul_le_of_le_one_left (by norm_num) (prod_le_one₀
           (fun q hq ↦ by
             have hq2 : (2 : ℝ) ≤ q := by exact_mod_cast (mem_filter.mp (sdiff_subset hq)).2.two_le
             exact sub_nonneg.mpr (div_le_one_of_le₀ (by linarith) (by positivity)))
@@ -2360,7 +2360,7 @@ private lemma sieve_case1_w_le_five {z : ℕ} {D : ℝ} (hz3 : 2 < z) (hD : (z :
                 ⟨mem_range.mpr (Nat.lt_ceil.mpr (by norm_num; linarith)), by decide⟩
           unfold mertensD; rw [← prod_sdiff hsub]
           rw [show ∏ p ∈ ({2, 3} : Finset ℕ), (1 - (1 : ℝ) / p) = 1 / 3 by norm_num]
-          exact mul_le_of_le_one_left (by norm_num) (prod_le_one
+          exact mul_le_of_le_one_left (by norm_num) (prod_le_one₀
             (fun q hq ↦ by
               have hq2 : (2 : ℝ) ≤ q := by exact_mod_cast (mem_filter.mp (sdiff_subset hq)).2.two_le
               exact sub_nonneg.mpr (div_le_one_of_le₀ (by linarith) (by positivity)))
